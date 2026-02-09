@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+  }
+
+  .box {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    max-width: 350px;
+    animation: fadeIn 1.5s;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  button {
+    margin: 10px;
+    padding: 12px 22px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: white;
+    color: #ff4f81;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  .heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp 4s linear infinite;
+    font-size: 20px;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-600px);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="box" id="start">
+  <h1>Hey you ❤️</h1>
+  <p>Choose one… I promise it’s cute 😌</p>
+  <button onclick="showMessage('kiss')">💋 Kiss</button>
+  <button onclick="showMessage('hug')">🤗 Hug</button>
+  <button onclick="showMessage('cuddle')">🫶 Cuddle</button>
+</div>
+
+<div class="box hidden" id="message"></div>
+
+<script>
+  function showMessage(choice) {
+    document.getElementById("start").classList.add("hidden");
+    const msgBox = document.getElementById("message");
+    msgBox.classList.remove("hidden");
+
+    let text = "";
+
+    if (choice === "kiss") {
+      text = "💋 That kiss? It’s full of love, comfort, and a reminder that my heart is always with you.";
+    } else if (choice === "hug") {
+      text = "🤗 This hug is tight, warm, and says everything words can’t — you’re my safe place.";
+    } else {
+      text = "🫶 This cuddle lasts forever. No distance, no time — just us and my love for you.";
+    }
+
+    msgBox.innerHTML = `
+      <h1>For You ❤️</h1>
+      <p>${text}</p>
+      <p style="margin-top:15px;">
+        I love you my cutie pie mwahhhhhhhhh 🫶🏽♾️❤️
+      </p>
+      <p style="margin-top:10px;">
+        No matter what you choose… I choose you. Always.
+      </p>
+    `;
+
+    startHearts();
+  }
+
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
